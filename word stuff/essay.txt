@@ -1,0 +1,136 @@
+Noise cancelling headphones
+
+
+Noise cancelling headphones use active noise control to block out unwanted noise from the surrounding environment. Usually passengers on the bus, airplane, car, etc, use these headphones to reduce the observed volume of persistent noise. Almost all headphones you see in the shops now use active noise control, as it has become a cheap and readily available commodity. The reason it is so widespread is due to its relative simplicity to design and manufacture, along with its reliability and versatility.
+
+Active noise control is not just limited to headphones, but can be used in cars to reduce road noise and cell phones to hear calls better, among many other applications. 
+
+Noise is fundamentally compressions and rarefactions (high and low pressure zones) of air particles travelling through the air, which is produced by sources that vibrate to compress said particles. These compressions and rarefactions travel through your ear canal, and then pull and push on your cochlea which then sends electrical signals to your brain for further processing. Additionally, noise is not a single wave, but a combination of potentially tens of thousands which superimpose (summate) to create a composite wave.
+
+Active noise control (ANC) is the backbone of noise cancelling headphones. Fundamentally, it uses microphones to detect incoming sound waves and then produces a wave exactly opposite the incoming one - same in magnitude but with an inverted phase (180o) - using digital signal processing. The digital signal processor uses a specifically designed algorithm often tuned for the microphone and speaker characteristics, and for a generalised model of the user’s ear and ear canal. By playing this anti-phase wave into the user’s headset, the incoming waves from the environment and the newly produced anti-phase wave destructively interfere which creates a resultant wave with a comparatively largely reduced amplitude. A reduction in wave amplitude corresponds to a reduction in sound intensity, which is measured in the decibel scale, which the user perceives as a reduction in volume to the outside environment. However, it is not a complete loss of audio, because (for example) of sound that leaks in through crevices between the ear and the headphone earcup. 
+
+
+ANC works best at low frequencies because, since the digital signal processor cannot work equally as well all the time, even small latency errors cause huge phase errors in higher frequencies. At a frequency like 100 Hz, the wavelength is 3.43m (=f=343100=3.43m), so when a small error is made by the digital signal processor and the antiphase wave is slightly out of phase, the resultant wave experiences only a slightly reduced noise cancelling effect. Conversely, at a frequency like 3000 Hz, the wavelength is 0.114m (=f=3433000=0.114m), so when a similar phase shift error is made, the two waves interfere to where the resultant wave has a significantly reduced noise cancelling effect. This can become so severe that the two waves constructively interfere to amplify the environmental noise. Thus, passive noise cancellation, in the form of meticulously crafted ear cups and other sound isolating materials, is used to handle the high frequencies that ANC is not suited for.
+
+Wave interference occurs whenever two or more waves overlap in the same region of space, producing a resultant wave according to the principle of superposition. For example, say you threw two rocks in a pond: While both fall in about a meter away from each other, they each produce a wave travelling through the water which begins to immediately propagate. When the two waves eventually ‘collide’, if two crests overlap they will both summate and produce a larger crest. Contrastingly, when two troughs overlap and interfere, they will again both summate and produce a larger trough. This particular example demonstrates when the points on a wave are in phase, but in a real world case, waves are interfering at all times and at all available magnitudes - generally, the resultant displacement at any point equals the algebraic sum of the displacements of the individual waves. For the purpose of this report, I will focus on two waves interacting through superposition - the environmental noise and active noise control.
+
+The diagram below demonstrates the same function twice (red and blue), constructively interfering to create a resultant wave of twice the original functions amplitude (black): 
+
+
+The new diagram below demonstrates the original function showed before (red), but now its anti-phase function has been created (blue), which destructively interferes to create a resultant function (black) where the amplitude equals 0 (realistically, approaches 0 maximally):
+
+
+
+Although sound in air is 3 dimensional, for simplicity I will do my calculations using 2 dimensional waves.
+
+This is a simple wave function below, demonstrating a sinusoidal wave changing with time:
+
+f(t) = A sin(2ft)
+
+A is the amplitude of the wave, f is the frequency (Hz), t is time (s). 
+
+This equation demonstrates a 600Hz sound wave with amplitude 1, which will act as an incoming sound wave. 
+
+
+
+Here are two sound waves (of different physical characteristics) interfering with each other, demonstrating environmental noise at a more complex level.
+
+Note: This simulated complex environmental noise also demonstrates beats, which is explained later on in this report.
+
+f1(t)=cos(2600t)
+f2(t)=cos(2500t)
+
+f1 has a frequency of 600 Hz. f2 has a frequency of 500 Hz.
+
+
+
+As you can see, the waves interfere which create a new summated wave function. This also demonstrates beats, which will be explained later on in this report. 
+
+To destructively interfere with this wave, thereby reducing its amplitude, we must create a function that is 180o off phase. 
+
+Waves are functions that change through time, and the ‘phase’ of a wave is described as the angle like quantity representing the fraction of the cycle completed up to that time. It can be measured in any angular unit like degrees and radians - one full cycle is 360o or 2 - and represents the relative position in the cycle relative to a reference point rather than the values of the wave. Generally, this idea extends to all periodic functions, where one complete period corresponds to a phase change of 360o. By shifting the phase by 180o the maxima of one wave will align with the minima of the other, destructively interfering and reducing the resultant amplitude. The diagram below demonstrates phases in a sine wave:
+
+
+We can shift the phase by 180o by shifting the wave by half a cycle:
+
+sin(t+)
+
+We can also shift the phase by 180o by multiplying the function by -1, which flips the function vertically and achieves the same effect:
+
+sin(t+)= -sin(t)
+
+Incoming functions (red):
+f1(t)=cos(2600t)
+f2(t)=cos(2500t)
+
+Antiphase functions (blue):
+g1(t)= -cos(2600t)
+g2(t)= -cos(2500t)
+
+The resultant (observed) wave function is black.
+
+
+
+In context, when the environmental wave produces a compression of air at the ear, the anti-phase wave produces a rarefaction. The pressures cancel, reducing the net pressure travelling down the ear canal and reaching the eardrum.
+
+
+
+A failure to produce an antiphase at a just slightly wrong frequency, will cause ‘beats’ that are an easily distinguishable artifact and ruin the noise cancelling experience for the user. A reduction in the noise cancelling effect is also apparent. 
+
+Beats arise from alternating constructive and destructive interference between waves of slightly different frequencies. When two different frequencies interact, they summate to produce a beat frequency that equals the absolute difference between the frequencies: f = |f₁ − f₂|  To the listener, it sounds like an oscillation between amplified and diminished volume.
+
+Below shows a graph of the environmental noise wave (green) of 600 Hz and the incorrectly produced antiphase wave function (red) of 610 Hz. It is apparent that the frequency of the antiphase wave is not the same as the environmental noise at an absolute difference of 10 Hz, and will result in beats occurring at 10 Hz. The two functions are below:
+
+Green: f(t)=sin(2600t)
+
+Red: g(t)= -sin(2610t)
+
+f = |610 - 600| = 10 Hz
+
+
+
+Adding the two functions together (blue), we see that there is an oscillation in amplitude (green).
+
+
+
+
+
+
+The beat overlaid with a wave of 10 Hz.
+
+f(t)=2sin(210t)
+
+Because both functions are constructively interfering at the maximum point, the amplitude is summated too. 1 + 1 = 2, which is why I had multiplied the beat wave by 2.
+
+
+
+Even top-of-the-line active noise cancelling headphones exhibit this common problem, as the speakers and microphones are constantly changing orientations due to innate flexing of the headphone structure, damage, and inherent variability in the manufacturing process. In order to combat this constant flux, good quality headphones are designed with microphones in the ear cup right next to the speaker to observe the resultant wave reflected off of the ear, allowing the processor to tune itself actively via an adaptive algorithm depending on frequency error; amplitude and phase shift errors are also accounted for. This is done at all times, and acts as a simple fix to a frustrating problem. 
+
+As explained at the beginning of this report, even tiny phase shift errors in the response of the digital signal processor would affect how well any produced wave would create the desired effect at higher frequencies, due to the fact that the digital signal processor can only handle so much. This also applies to beats, as beats that occur as a result of high frequencies (1000s of Hz) being slightly mismatched are much more difficult to adapt for and tune the processor as the time between waves is too short for it to accurately process without further error. Thus, this inner-microphone tactic works best at low frequencies that the digital signal processor can actually handle and accurately produce the desirable noise cancelling effect.
+
+
+Both methods - antiphase wave production and beat corrections - combine to produce the active noise cancelling effect, which reduces the perceived amplitude of incoming environmental noise, allowing for media to be played where it is least disturbed. By observing the incoming environmental noise, converting that to a digitally encoded packet, then creating an anti-phase equivalent wave (by shifting the original by 180o) using a digital signal processor, and playing that in the headphone speakers, the incoming sound wave and the produced anti-phase wave destructively interfere to produce a resultant wave whose amplitude approaches zero - this is perceived by the user as a reduction in volume of environmental noise. A small error (even just a few Hz) between the environmental noise and the produced anti-phase wave produces a strange phenomenon called ‘beats’, where the resultant wave cycles between high and low amplitudes equal to the absolute difference in frequencies between the two original waves, due to interference. This is an extremely noticeable effect to the user and likely ruins the noise cancelling experience. It is also of note that the digital signal processor works best at low frequencies, as it can only process so quickly, which means that undesirable auditory effects (beats) are created from phase shift errors that become increasingly significant at higher frequencies. 
+
+Although ANC is highly effective for continuous environmental low frequency sounds like aircraft engines, air conditioning systems and road noise, it is not as effective for sudden unpredictable sounds such as speech or sharp impacts. Therefor, modern headphones combine active noise control with passive acoustic isolation to achieve the best overall performance.
+
+
+
+References
+
+
+Beat frequencies. (n.d.). Retrieved June 12, 2026, from http://hyperphysics.phy-astr.gsu.edu/hbase/Sound/beat.html
+Contributors to Wikimedia projects. (2025a, July 31). Rarefaction. Wikipedia. https://en.wikipedia.org/wiki/Rarefaction
+Contributors to Wikimedia projects. (2025b, November 11). Phase. Wikipedia. https://en.wikipedia.org/wiki/Phase
+Contributors to Wikimedia projects. (2026a, January 22). Phase (waves). Wikipedia. https://en.wikipedia.org/wiki/Phase_(waves)
+Contributors to Wikimedia projects. (2026b, May 12). Wave interference. Wikipedia. https://en.wikipedia.org/wiki/Wave_interference
+Contributors to Wikimedia projects. (2026c, May 23). Digital signal processing. Wikipedia. https://en.wikipedia.org/wiki/Digital_signal_processing
+Contributors to Wikimedia projects. (2026d, May 24). Spectral density estimation. Wikipedia. https://en.wikipedia.org/wiki/Spectral_density_estimation
+Contributors to Wikimedia projects. (2026e, May 28). Active noise control. Wikipedia. https://en.wikipedia.org/wiki/Active_noise_control
+Contributors to Wikimedia projects. (2026f, May 31). Noise-cancelling headphones. Wikipedia. https://en.wikipedia.org/wiki/Noise-cancelling_headphones
+Contributors to Wikimedia projects. (2026g, June 1). Matter wave. Wikipedia. https://en.wikipedia.org/wiki/Matter_wave
+HyperPhysics concepts. (n.d.). Retrieved June 12, 2026, from http://hyperphysics.phy-astr.gsu.edu/hbase/Sound/soucon.html
+Isaac science. (n.d.). Isaac Science. Retrieved June 12, 2026, from https://isaacscience.org/concepts/cp_superposition
+Libretexts. (2022, October 10). 8.6: Beats. Libretexts. https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_7C_-_General_Physics/8%3A_Waves/8.6%3A_Beats
+oPhysics. (n.d.). Retrieved June 12, 2026, from https://ophysics.com/waves10.html
+Physics tutorial: Interference of waves. (n.d.). Retrieved June 12, 2026, from https://www.physicsclassroom.com/class/waves/Lesson-3/Interference-of-Waves
+Wave interference. (n.d.). PhET. Retrieved June 12, 2026, from https://phet.colorado.edu/en/simulations/wave-interference

@@ -34,7 +34,7 @@ def eligibility():
 
     elif age < 3:
         time.sleep(1)
-        print('\n\nYou are not eligible for anything.')
+        print('\n\nYou are too young and therefore not eligible for any rides.')
 
     if eligible:
         time.sleep(1)

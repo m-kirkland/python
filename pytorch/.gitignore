@@ -1,0 +1,16 @@
+# Training data (too large for GitHub) - download via torchvision, see README
+MNIST-data/
+CIFAT10-data/
+
+# Model weights
+*.pth
+*.onnx
+
+# Tooling / caches
+.venv/
+.venv*/
+.ipython/
+.jupyter/
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store

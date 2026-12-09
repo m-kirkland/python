@@ -1,0 +1,8 @@
+# Large datasets
+MNIST-data/
+CIFAT10-data/
+word/
+
+# model weights
+*.pth
+*.onnx

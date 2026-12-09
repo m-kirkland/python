@@ -1,8 +1,21 @@
-# Large datasets
+# Large datasets (download locally instead)
 MNIST-data/
 CIFAT10-data/
-word/
-
 # model weights
 *.pth
 *.onnx
+# 3D asset too big for GitHub
+*.glb
+
+# Secrets (OAuth / service-account credentials)
+credentials.json
+token.json
+
+# Environment / caches
+.venv/
+venv/
+.ipython/
+.jupyter/
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store

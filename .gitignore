@@ -1,9 +1,6 @@
 # Large datasets (download locally instead)
 MNIST-data/
 CIFAT10-data/
-# model weights
-*.pth
-*.onnx
 # 3D asset too big for GitHub
 *.glb
 

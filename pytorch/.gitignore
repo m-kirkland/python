@@ -2,10 +2,6 @@
 MNIST-data/
 CIFAT10-data/
 
-# Model weights
-*.pth
-*.onnx
-
 # Tooling / caches
 .venv/
 .venv*/
